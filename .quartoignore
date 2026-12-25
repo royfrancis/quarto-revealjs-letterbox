@@ -1,3 +1,12 @@
-quarto-revealjs-letterbox.Rproj
-LICENSE.md
-demo.mp4
+docs
+_quarto.yml
+index.qmd
+usage.qmd
+test.qmd
+changelog.md
+flowers-many.jpeg
+preview.*
+LICENSE
+to-do.txt
+todo.txt
+prompt.txt
