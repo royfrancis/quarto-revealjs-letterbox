@@ -1,8 +1,11 @@
 title: revealjs letterbox
-author: Emil Hvitfeldt
-version: 3.0.0
+author: Emil Hvitfeldt, Roy Francis
+version: 3.1.0
+quarto-required: ">=1.6.0"
 contributes:
   format:
     revealjs:
       theme: [default, letterbox.scss]
       include-after-body: theme.html
+      filters:
+        - logos.lua
