@@ -1,0 +1,194 @@
+---
+title: Usage
+toc: true
+---
+
+## Getting started
+
+To start a new presentation from the example, run in the terminal:
+
+```bash
+quarto use template royfrancis/quarto-revealjs-letterbox
+```
+
+The command asks for the name of a new folder, and adds the [example presentation](template.qmd), its images and the extension to it.
+
+To use the extension in an existing project, install it with `quarto add royfrancis/quarto-revealjs-letterbox` and set the format of the presentation:
+
+```yaml
+format: letterbox-revealjs
+```
+
+Render the presentation as usual:
+
+```bash
+quarto render presentation.qmd
+```
+
+The format takes all options of the Quarto [`revealjs`](https://quarto.org/docs/reference/formats/presentations/revealjs.html) format:
+
+```yaml
+format:
+  letterbox-revealjs:
+    slide-number: true
+    chalkboard: true
+    footer: "Footer text"
+```
+
+## Logos
+
+Place a logo in the top left corner, the top right corner, or both. The logos are shown on all slides.
+
+```yaml
+format:
+  letterbox-revealjs:
+    logo-left:
+      path: logo-left.png
+      alt: Left logo
+      url: https://example.com
+    logo-right:
+      path: logo-right.svg
+      alt: Right logo
+```
+
+To use the defaults, set only the path:
+
+```yaml
+format:
+  letterbox-revealjs:
+    logo-left: logo-left.png
+```
+
+Set `logo-left` or `logo-right` to `false` to turn off a logo that is set for the whole project.
+
+`logo-left` and `logo-right` take these options:
+
+| Option | Default | Description |
+|---|---|---|
+| `path` | none | Path of the logo image, relative to the document |
+| `alt` | `Logo` | Alt text of the image |
+| `height` | `24px` | Height of the logo as a CSS length. A number without a unit is in pixels |
+| `url` | none | Link that opens when the logo is clicked |
+| `padding-top` | `8px` | Space above the logo as a CSS length. A number without a unit is in pixels |
+| `padding-left` | computed | Space to the left of the logo, for `logo-left`. Computed from the top padding |
+| `padding-right` | computed | Space to the right of the logo, for `logo-right`. Computed from the top padding |
+
+Set `alt` to the name of the organization or product. It is read by screen readers. Links open in a new tab.
+
+Example with all options:
+
+```yaml
+format:
+  letterbox-revealjs:
+    logo-left:
+      path: logo-left.png
+      alt: Left logo
+      height: 30px
+      url: https://example.com
+      padding-top: 5px
+      padding-left: 6px
+    logo-right:
+      path: logo-right.svg
+      alt: Right logo
+      height: 28
+      url: https://example.com
+      padding-top: 5px
+      padding-right: 6px
+```
+
+### Height
+
+The logos sit in the top border of the slide, so they don't overlap the content. The border is 40px high, so logos of up to about 30px fit inside it. Taller logos extend down into the slide.
+
+### Padding
+
+Slides are wider than they are high, so the same padding looks larger at the side than at the top. The side padding is therefore the top padding multiplied by the height of the slide and divided by its width. With the default slide size, a top padding of 8px gives a side padding of about 5px.
+
+Set `padding-left` or `padding-right` to use another value.
+
+### Quarto logo
+
+The `logo` option of Quarto can be used at the same time. It is shown at the bottom right of the slide with a height of 24px, and the slide number moves to the top right, to the left of `logo-right`.
+
+## Backgrounds
+
+Set the slide background with the [attributes from Quarto](https://quarto.org/docs/presentations/revealjs/#slide-backgrounds). The background fills the whole slide, including the border.
+
+```markdown
+## Color {background-color="aquamarine"}
+
+## Gradient {background-gradient="linear-gradient(to right, #283b95, #17b2c3)"}
+
+## Image {background-image="image.jpg"}
+
+## Video {background-video="video.mp4" background-video-muted="true"}
+
+## Web page {background-iframe="https://example.com"}
+```
+
+Images are cropped to fill the slide unless you set `background-size`. Web pages only react to the mouse with `background-interactive="true"`.
+
+The text turns white on a dark `background-color`. On other dark backgrounds, set the text color yourself.
+
+Set `auto-play-media: false` to stop background videos from playing on their own.
+
+## Images on half a slide
+
+Use the class `.image-left` or `.image-right` to fill half of the slide with an image. The image is cropped to fit.
+
+```markdown
+## Slide title
+
+::: columns
+::: {.column width="45%"}
+Text on the left half
+:::
+:::
+
+![](image.jpg){.image-right}
+```
+
+The image is behind the text, so use columns to keep the text on the other half.
+
+## Theme
+
+To change the style of the slides, add an SCSS file to the theme:
+
+```yaml
+format:
+  letterbox-revealjs:
+    theme: [default, style.scss]
+```
+
+This example changes the color of the area around the slides and of the shadow:
+
+```scss
+/*-- scss:rules --*/
+
+.quarto-light,
+.quarto-dark {
+  background-color: #444444;
+}
+
+.slides {
+  box-shadow: #222222 0px 0px 30px 0px;
+}
+```
+
+Built-in themes work too, for example `theme: dark`. The area around the slides stays light grey unless you change it.
+
+## Fitting the window
+
+The slide and its border are scaled to fit the browser window. This replaces the `margin` option of RevealJS on screen. The option is still used for printing.
+
+With a `width` and `height` in percent, the border can run a few pixels off the window.
+
+The scroll view of RevealJS is shown without the letterbox and the logos. Press `r` to turn it on and off. It turns on by itself on narrow screens, such as phones.
+
+## Printing to PDF
+
+1. Open the presentation in the browser and choose Tools > PDF Export Mode in the menu, or add `?print-pdf` to the address.
+2. Print the page from the browser and save it as PDF.
+3. Turn on "Print backgrounds" in the print dialog to keep the slide backgrounds.
+
+Each slide becomes one page, scaled to fit and centered on the paper. The logos and the slide number are repeated on every page. The border, the shadow, the footer and the menu are left out. Use the `margin` option to set the space around the slide.

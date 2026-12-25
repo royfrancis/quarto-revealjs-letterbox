@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: quarto-revealjs-letterbox
+  site-url: "https://royfrancis.github.io/quarto-revealjs-letterbox/"
+  description: "A Quarto extension to add a letterbox style to RevealJS presentations"
+  navbar:
+    right:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - href: usage.qmd
+        text: Usage
+        aria-label: Usage
+      - href: template.qmd
+        text: Example
+        aria-label: Example
+      - href: test.qmd
+        text: Test
+        aria-label: Test
+      - href: changelog.md
+        text: Versions
+        aria-label: Versions
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/royfrancis/quarto-revealjs-letterbox
+  page-footer:
+    border: false
+    left: "{{< current_year >}} Roy Francis • [MIT License](https://choosealicense.com/licenses/mit/)"
+    right: "Published with [Quarto](https://quarto.org/) {{< version >}}"

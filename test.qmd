@@ -1,0 +1,687 @@
+---
+title: "Quarto revealjs feature test"
+subtitle: "letterbox-revealjs"
+author: "Test Author"
+institute: "Test Institute"
+date: today
+engine: markdown
+references:
+  - id: knuth1984
+    type: book
+    author:
+      - family: Knuth
+        given: Donald E.
+    title: "The TeXbook"
+    issued: 1984
+    publisher: Addison-Wesley
+format:
+  letterbox-revealjs:
+    # letterbox extension
+    logo-left:
+      path: quarto.png
+      alt: "Quarto logo"
+      height: 24px
+      url: https://quarto.org
+    logo-right:
+      path: quarto.png
+      alt: "Quarto logo"
+      height: 24px
+    # plugins and slide furniture
+    chalkboard: true
+    menu: true
+    slide-number: true
+    show-slide-number: all
+    footer: "Footer text shown on every slide"
+    controls: true
+    progress: true
+    # navigation and transitions
+    hash: true
+    history: true
+    transition: slide
+    transition-speed: default
+    background-transition: fade
+    preview-links: auto
+    link-external-newwindow: true
+    # content
+    toc: true
+    toc-depth: 1
+    toc-title: "Contents"
+    code-line-numbers: true
+    code-copy: true
+    incremental: false
+    smaller: false
+    scrollable: false
+    center-title-slide: true
+    auto-stretch: true
+    title-slide-attributes:
+      data-background-color: "#f4f1ea"
+---
+
+# Basics {#sec-basics}
+
+## Text formatting
+
+**bold**, *italic*, ***bold italic***, ~~strikethrough~~, `inline code`, ^superscript^, ~subscript~, [small caps]{.smallcaps}
+
+[Colored text]{style="color: hotpink;"} and [highlighted text]{style="background-color: yellow;"}
+
+> A block quote, for testing the quote style.
+>
+> --- Someone
+
+[A link](https://quarto.org) and a [preview link](https://quarto.org){.preview-link}
+
+## First background iframe {background-iframe="https://example.org"}
+
+This slide shows example.org. The last background iframe shows example.com, also when the presentation is opened directly on that slide.
+
+## Lists
+
+::: columns
+::: {.column width="33%"}
+Unordered
+
+-   one
+-   two
+    -   nested
+    -   nested
+-   three
+:::
+
+::: {.column width="33%"}
+Ordered
+
+1.  first
+2.  second
+    a.  nested
+    b.  nested
+3.  third
+:::
+
+::: {.column width="34%"}
+Definition
+
+Term 1
+:   Definition of term 1
+
+Term 2
+:   Definition of term 2
+:::
+:::
+
+## Incremental lists {.incremental-demo}
+
+::: incremental
+-   appears first
+-   appears second
+-   appears third
+:::
+
+::: nonincremental
+-   these all appear at once
+-   because they are non-incremental
+:::
+
+## Pause {.nostretch}
+
+First paragraph.
+
+. . .
+
+Second paragraph, after a pause.
+
+. . .
+
+Third paragraph, after another pause.
+
+## Fragments
+
+::: {.fragment .fade-in}
+fade-in
+:::
+
+::: {.fragment .fade-up}
+fade-up
+:::
+
+::: {.fragment .grow}
+grow
+:::
+
+::: {.fragment .shrink}
+shrink
+:::
+
+::: {.fragment .highlight-red}
+highlight-red
+:::
+
+::: {.fragment .strike}
+strike
+:::
+
+::: {.fragment .fade-in-then-out}
+fade-in-then-out
+:::
+
+::: {.fragment fragment-index=2}
+shown second (index 2)
+:::
+
+::: {.fragment fragment-index=1}
+shown first (index 1)
+:::
+
+## Heading levels, sizes and alignment
+
+### Heading level 3
+
+#### Heading level 4
+
+::: {.smaller}
+Text in a `.smaller` block.
+:::
+
+::: {style="text-align: center;"}
+Centered text
+:::
+
+::: {style="text-align: right;"}
+Right aligned text
+:::
+
+## Footnotes and citations
+
+A sentence with a footnote.[^1] Another with an inline note.^[This is an inline footnote.]
+
+A citation [@knuth1984] and a narrative citation, @knuth1984 wrote a book.
+
+[^1]: The first footnote.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
+
+# Layout {#sec-layout}
+
+## Columns
+
+::: columns
+::: {.column width="40%"}
+Left column, 40%.
+
+-   a point
+-   another point
+:::
+
+::: {.column width="60%"}
+Right column, 60%.
+
+![Flowers](flowers-two.jpeg){fig-alt="Flowers"}
+:::
+:::
+
+## Column alignment {.nostretch}
+
+::: columns
+::: {.column width="50%" .center}
+Centered column
+:::
+
+::: {.column width="50%"}
+::: {style="text-align: right;"}
+Right aligned column
+:::
+:::
+:::
+
+## Layout panels
+
+::: {layout-ncol="2"}
+![Flowers two](flowers-two.jpeg){height="400"}
+
+![Flowers many](flowers-many.jpeg){height="400"}
+:::
+
+## Layout rows
+
+::: {layout="[[15,-5,25,-55],[25,-75]]"}
+![](flowers-two.jpeg)
+
+![](flowers-many.jpeg)
+
+![An image in the second row](flowers-many.jpeg)
+:::
+
+## r-stack
+
+::: r-stack
+![](flowers-two.jpeg){.fragment width="450" height="300"}
+
+![](flowers-many.jpeg){.fragment width="300" height="450"}
+
+[Some text on top.]{.fragment}
+:::
+
+## r-hstack and r-vstack
+
+::: {.r-hstack}
+::: {data-id="box1" style="background: #40666e; padding: 1em; color: white; border-radius: 8px;"}
+Box 1
+:::
+
+::: {data-id="box2" style="background: #8d3d63; padding: 1em; color: white; border-radius: 8px;"}
+Box 2
+:::
+
+::: {data-id="box3" style="background: #c68a2e; padding: 1em; color: white; border-radius: 8px;"}
+Box 3
+:::
+:::
+
+::: {.r-vstack}
+Stacked on top of each other, centered.
+
+Second line.
+:::
+
+## r-fit-text
+
+::: r-fit-text
+Big text that fits
+:::
+
+## r-stretch
+
+An image that stretches to fill the remaining height:
+
+![](flowers-many.jpeg){.r-stretch}
+
+## Absolute positioning
+
+::: {.absolute top="20%" left="0" width="350" height="200" style="background: #ddeeff; padding: 1em;"}
+Absolute box, top 20%, left 0
+:::
+
+::: {.absolute bottom="15%" right="0" width="350" height="200" style="background: #ffeedd; padding: 1em;"}
+Absolute box, bottom 15%, right 0
+:::
+
+## Scrollable {.scrollable}
+
+This slide has `.scrollable`, so it scrolls when it overflows.
+
+::: {style="height: 120px; background: #eee;"}
+Block 1
+:::
+
+::: {style="height: 120px; background: #ddd;"}
+Block 2
+:::
+
+::: {style="height: 120px; background: #ccc;"}
+Block 3
+:::
+
+::: {style="height: 120px; background: #bbb;"}
+Block 4
+:::
+
+## Smaller text {.smaller}
+
+This whole slide uses `.smaller`, which reduces the font size. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+## Centered slide {.center}
+
+Content centered on the slide with `.center`.
+
+# Code and math {#sec-code}
+
+## Code
+
+``` python
+def greet(name):
+    """Say hello."""
+    message = f"Hello, {name}!"
+    print(message)
+    return message
+
+greet("world")
+```
+
+## Code with filename and line numbers
+
+``` {.python filename="example.py" code-line-numbers="true"}
+import math
+
+def area(radius):
+    return math.pi * radius ** 2
+
+print(area(2))
+```
+
+## Highlighting lines
+
+``` {.python code-line-numbers="1|3-4|6"}
+import math
+
+def area(radius):
+    return math.pi * radius ** 2
+
+print(area(2))
+```
+
+## Code annotations
+
+``` python
+x = 1 # <1>
+y = x + 1 # <2>
+print(y) # <3>
+```
+
+1.  Assign a value.
+2.  Compute another value.
+3.  Print the result.
+
+## Several languages {.smaller}
+
+::: columns
+::: {.column width="50%"}
+``` r
+x <- c(1, 2, 3)
+mean(x)
+```
+
+``` bash
+ls -la | head
+```
+:::
+
+::: {.column width="50%"}
+``` yaml
+format:
+  letterbox-revealjs:
+    chalkboard: true
+```
+
+``` javascript
+const add = (a, b) => a + b;
+console.log(add(1, 2));
+```
+:::
+:::
+
+## Math
+
+Inline math $e^{i\pi} + 1 = 0$ and display math:
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
+$$
+
+$$
+\hat{\beta} = (X^\top X)^{-1} X^\top y
+$$
+
+## Diagrams: mermaid
+
+```{mermaid}
+flowchart LR
+  A[Start] --> B{Decision}
+  B -->|yes| C[Do it]
+  B -->|no| D[Skip it]
+  C --> E[End]
+  D --> E
+```
+
+## Diagrams: graphviz
+
+```{dot}
+digraph G {
+  rankdir=LR;
+  a -> b -> c;
+  a -> c;
+}
+```
+
+# Blocks {#sec-blocks}
+
+## Callouts
+
+::: {.callout-note}
+A note callout.
+:::
+
+::: {.callout-tip}
+A tip callout.
+:::
+
+::: {.callout-warning}
+A warning callout.
+:::
+
+## More callouts
+
+::: {.callout-important}
+An important callout.
+:::
+
+::: {.callout-caution}
+A caution callout.
+:::
+
+::: {.callout-note title="Custom title" collapse="true"}
+A collapsible callout with a custom title.
+:::
+
+## Tabsets
+
+::: {.panel-tabset}
+### Tab one
+
+Content of the first tab.
+
+### Tab two
+
+Content of the second tab.
+
+### Tab three
+
+![](flowers-two.jpeg){width="300"}
+:::
+
+## Tables
+
+| Left | Center | Right |
+|:-----|:------:|------:|
+| a    |   b    |     c |
+| d    |   e    |     f |
+| g    |   h    |     i |
+
+: A pipe table with a caption {#tbl-demo}
+
+See @tbl-demo.
+
+## Figures and cross references
+
+![Flowers, shown in @fig-flowers](flowers-two.jpeg){#fig-flowers width="50%" fig-align="center"}
+
+See @fig-flowers and @sec-basics.
+
+## Lightbox image
+
+Click the image to open it in a lightbox:
+
+![](flowers-many.jpeg){.lightbox width="50%" fig-align="center"}
+
+## Shortcodes
+
+The title of this document is: {{< meta title >}}
+
+The subtitle is: {{< meta subtitle >}}
+
+## Speaker notes
+
+The speaker notes of this slide are in the speaker view (press `s`).
+
+::: notes
+These are speaker notes.
+
+-   they can have lists
+-   and **formatting**
+:::
+
+## Divs and spans
+
+::: {#custom-id .custom-class style="border: 2px dashed #888; padding: 1em;"}
+A div with an id, a class and a style.
+:::
+
+A span with [custom attributes]{.custom-span style="color: steelblue; font-weight: bold;"}.
+
+## Raw HTML
+
+```{=html}
+<div style="padding: 1em; background: #eef; border-left: 6px solid #66c;">
+  A raw HTML block.
+</div>
+<p>
+  <button onclick="this.textContent = 'clicked'">Click me</button>
+</p>
+```
+
+# Slide features {#sec-features}
+
+## Slide transitions {transition="zoom" transition-speed="fast"}
+
+This slide uses a `zoom` transition at `fast` speed.
+
+## Another transition {transition="fade"}
+
+This slide fades.
+
+## Per-slide in/out transitions {transition="convex-in fade-out"}
+
+This slide uses `convex-in fade-out`.
+
+## Auto-animate (1) {auto-animate="true"}
+
+::: {data-id="box" style="background: #40666e; width: 100px; height: 100px;"}
+:::
+
+## Auto-animate (2) {auto-animate="true"}
+
+::: {data-id="box" style="background: #8d3d63; width: 300px; height: 300px; margin-left: 200px; border-radius: 50%;"}
+:::
+
+## Auto-animate text (1) {auto-animate="true"}
+
+::: {data-id="title"}
+Animate this text
+:::
+
+## Auto-animate text (2) {auto-animate="true"}
+
+::: {data-id="title" style="font-size: 2em; color: crimson; text-align: right;"}
+Animate this text
+:::
+
+## Hidden slide {visibility="hidden"}
+
+This slide is hidden and is skipped in the presentation.
+
+## Unnumbered, unlisted {.unnumbered .unlisted}
+
+This slide has no number and is not in the table of contents.
+
+## Footer on one slide
+
+This slide has its own footer.
+
+::: footer
+Slide specific footer
+:::
+
+## Slide with a long title that wraps over more than one line, to see how the title area behaves
+
+Content below a long title.
+
+## Slide attributes {data-state="custom-state" data-timing="20"}
+
+This slide has a `data-state` and a `data-timing` attribute.
+
+# Backgrounds {#sec-backgrounds}
+
+## Background color {background-color="aquamarine"}
+
+`background-color="aquamarine"`
+
+## Dark background {background-color="#222222"}
+
+The text and the title turn white on `#222222`, without setting a color.
+
+## Background gradient {background-gradient="linear-gradient(to bottom right, #283b95, #17b2c3)"}
+
+::: {style="color: white;"}
+`background-gradient`
+:::
+
+## Background image {background-image="flowers-many.jpeg" background-size="cover"}
+
+::: {style="color: white; text-shadow: 0 0 6px black;"}
+`background-image` with `background-size="cover"`
+:::
+
+## Background image, repeated {background-image="quarto.png" background-size="100px" background-repeat="repeat"}
+
+::: r-fit-text
+[repeated image]{style="color: hotpink;"}
+:::
+
+## Background image, opacity {background-image="flowers-two.jpeg" background-opacity="0.3"}
+
+`background-opacity="0.3"`
+
+
+## Last background iframe {background-iframe="https://example.com" background-interactive="true"}
+
+`background-iframe` with example.com (needs a network connection).
+
+## Image right {.nostretch}
+
+::: columns
+::: {.column width="55%"}
+Text on the left side.
+:::
+
+::: {.column width="45%"}
+:::
+:::
+
+![](flowers-two.jpeg){.image-right}
+
+## Image left {.nostretch}
+
+::: columns
+::: {.column width="45%"}
+:::
+
+::: {.column width="55%"}
+Text on the right side.
+:::
+:::
+
+![](flowers-two.jpeg){.image-left}
+
+# End {#sec-end}
+
+## Thank you
+
+::: r-fit-text
+Thank you
+:::
+
+::: {.fragment}
+The end.
+:::
