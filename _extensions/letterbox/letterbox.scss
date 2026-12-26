@@ -310,6 +310,18 @@ $logo-padding-top: 8px;
     margin: 0;
     box-shadow: none;
   }
+
+  // path-dark, on slides with a dark background color (the classes are set in logos.lua)
+  &:not(.quarto-revealjs-letterbox-logos-on-dark) .quarto-revealjs-letterbox-logo-dark,
+  &.quarto-revealjs-letterbox-logos-on-dark .quarto-revealjs-letterbox-logo-light {
+    display: none;
+  }
+
+  // Slides with header-logos=false. The logos keep their size, so the slide number
+  // next to them stays in place.
+  &.quarto-revealjs-letterbox-logos-hidden {
+    visibility: hidden;
+  }
 }
 
 .reveal .progress {
