@@ -3,13 +3,15 @@ title: quarto-revealjs-letterbox
 subtitle: Add a letterbox style to Quarto presentations
 ---
 
-[![](preview.webp){fig-alt="Slide with two logos in the top corners and an image on the right half"}](template.qmd)
+[![](preview.webp){fig-alt="Slide with two logos in the top corners and an image on the left half"}](template.qmd)
 
 ## Features
 
 - Slides with a border and a shadow on a grey background, in the style of xaringan
 - Scales to fit the browser window
-- One or two logos at the top of every slide, with optional links
+- One or two logos at the top of the slides, with optional links
+- Optional second image for each logo on slides with a dark background color
+- Logos can be hidden on chosen slides
 - Backgrounds with a color, gradient, image, video or web page fill the whole slide
 - Images that fill the left or right half of a slide
 - Prints to PDF with one slide per page
@@ -53,4 +55,4 @@ format:
       alt: Right logo
 ```
 
-See [Usage](usage.qmd) for all options and examples, or open the [example presentation](template.qmd).
+See [Usage](usage.qmd) for all options and examples, or open the [example presentation](template.qmd) or the [long demo](demo.qmd).

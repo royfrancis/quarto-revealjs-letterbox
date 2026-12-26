@@ -3,10 +3,8 @@ _quarto.yml
 index.qmd
 usage.qmd
 test.qmd
+demo.qmd
+landscape.webp
 changelog.md
-flowers-many.jpeg
 preview.*
 LICENSE
-to-do.txt
-todo.txt
-prompt.txt

@@ -11,7 +11,7 @@ To start a new presentation from the example, run in the terminal:
 quarto use template royfrancis/quarto-revealjs-letterbox
 ```
 
-The command asks for the name of a new folder, and adds the [example presentation](template.qmd), its images and the extension to it.
+The command asks for the name of a new folder, and adds the [example presentation](template.qmd), its images and the extension to it. For more slide content, such as lists, callouts, code and images, see the [long demo](demo.qmd).
 
 To use the extension in an existing project, install it with `quarto add royfrancis/quarto-revealjs-letterbox` and set the format of the presentation:
 
@@ -37,7 +37,7 @@ format:
 
 ## Logos
 
-Place a logo in the top left corner, the top right corner, or both. The logos are shown on all slides.
+Place a logo in the top left corner, the top right corner, or both. The logos are shown on all slides, unless you [hide them](#hide-logos).
 
 ```yaml
 format:
@@ -66,6 +66,7 @@ Set `logo-left` or `logo-right` to `false` to turn off a logo that is set for th
 | Option | Default | Description |
 |---|---|---|
 | `path` | none | Path of the logo image, relative to the document |
+| `path-dark` | none | Path of the image to show instead on slides with a dark background color |
 | `alt` | `Logo` | Alt text of the image |
 | `height` | `24px` | Height of the logo as a CSS length. A number without a unit is in pixels |
 | `url` | none | Link that opens when the logo is clicked |
@@ -73,7 +74,7 @@ Set `logo-left` or `logo-right` to `false` to turn off a logo that is set for th
 | `padding-left` | computed | Space to the left of the logo, for `logo-left`. Computed from the top padding |
 | `padding-right` | computed | Space to the right of the logo, for `logo-right`. Computed from the top padding |
 
-Set `alt` to the name of the organization or product. It is read by screen readers. Links open in a new tab.
+Set `alt` to the name of the organization or product. It is read by screen readers. Links open in a new tab. Paths that start with `/` are read from the root of the project.
 
 Example with all options:
 
@@ -82,6 +83,7 @@ format:
   letterbox-revealjs:
     logo-left:
       path: logo-left.png
+      path-dark: logo-left-dark.png
       alt: Left logo
       height: 30px
       url: https://example.com
@@ -89,12 +91,50 @@ format:
       padding-left: 6px
     logo-right:
       path: logo-right.svg
+      path-dark: logo-right-dark.svg
       alt: Right logo
       height: 28
       url: https://example.com
       padding-top: 5px
       padding-right: 6px
 ```
+
+### Dark slides
+
+Set `path-dark` to show another image on slides with a dark background. The other options of the logo apply to both images. Without `path-dark`, the same image is shown on all slides.
+
+```yaml
+format:
+  letterbox-revealjs:
+    logo-right:
+      path: logo-right.svg
+      path-dark: logo-right-dark.svg
+```
+
+The image is chosen from the background color of the slide:
+
+```markdown
+## Dark slide {background-color="#222222"}
+```
+
+Slides with only a background image, gradient, video or web page show `path`. If it is dark, set a dark `background-color` as well. With a dark theme, slides without their own background color also show `path`, so set `path` to an image that suits the theme.
+
+### Hide logos
+
+Add `header-logos=false` to a slide to hide both logos on it:
+
+```markdown
+## Slide without logos {header-logos=false}
+```
+
+For the title slide, use `title-slide-attributes` in the YAML metadata:
+
+```yaml
+title-slide-attributes:
+  data-header-logos: "false"
+```
+
+The `logo` option of Quarto is not affected.
 
 ### Height
 

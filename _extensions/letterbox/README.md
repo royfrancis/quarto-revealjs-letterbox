@@ -18,3 +18,6 @@ Quarto format extension that adds a letterbox style to RevealJS presentations.
 - `quarto-revealjs-letterbox-logos`: Container of the logos.
 - `quarto-revealjs-letterbox-logo`: Each logo.
 - `quarto-revealjs-letterbox-logo-left`, `quarto-revealjs-letterbox-logo-right`: The left and right logo.
+- `quarto-revealjs-letterbox-logo-light`, `quarto-revealjs-letterbox-logo-dark`: The two images of a logo with `path-dark`.
+- `quarto-revealjs-letterbox-logos-on-dark`: Added to the container on slides with a dark background color.
+- `quarto-revealjs-letterbox-logos-hidden`: Added to the container on slides with `header-logos=false`.
