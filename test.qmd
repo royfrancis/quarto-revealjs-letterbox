@@ -16,16 +16,18 @@ references:
     publisher: Addison-Wesley
 format:
   letterbox-revealjs:
-    # letterbox extension
     logo-left:
       path: quarto.png
+      path-dark: quarto-dark.png
       alt: "Quarto logo"
       height: 24px
       url: https://quarto.org
     logo-right:
-      path: quarto.png
-      alt: "Quarto logo"
+      path: reveal.svg
+      path-dark: reveal-dark.svg
+      alt: "Reveal.js logo"
       height: 24px
+      url: https://revealjs.com
     # plugins and slide furniture
     chalkboard: true
     menu: true
@@ -218,7 +220,7 @@ Left column, 40%.
 ::: {.column width="60%"}
 Right column, 60%.
 
-![Flowers](flowers-two.jpeg){fig-alt="Flowers"}
+![Flowers](portrait.webp){fig-alt="Flowers"}
 :::
 :::
 
@@ -239,27 +241,27 @@ Right aligned column
 ## Layout panels
 
 ::: {layout-ncol="2"}
-![Flowers two](flowers-two.jpeg){height="400"}
+![Flowers two](portrait.webp){height="400"}
 
-![Flowers many](flowers-many.jpeg){height="400"}
+![Flowers many](landscape.webp){height="400"}
 :::
 
 ## Layout rows
 
 ::: {layout="[[15,-5,25,-55],[25,-75]]"}
-![](flowers-two.jpeg)
+![](portrait.webp)
 
-![](flowers-many.jpeg)
+![](landscape.webp)
 
-![An image in the second row](flowers-many.jpeg)
+![An image in the second row](landscape.webp)
 :::
 
 ## r-stack
 
 ::: r-stack
-![](flowers-two.jpeg){.fragment width="450" height="300"}
+![](portrait.webp){.fragment width="450" height="300"}
 
-![](flowers-many.jpeg){.fragment width="300" height="450"}
+![](landscape.webp){.fragment width="300" height="450"}
 
 [Some text on top.]{.fragment}
 :::
@@ -296,7 +298,7 @@ Big text that fits
 
 An image that stretches to fill the remaining height:
 
-![](flowers-many.jpeg){.r-stretch}
+![](landscape.webp){.r-stretch}
 
 ## Absolute positioning
 
@@ -488,7 +490,7 @@ Content of the second tab.
 
 ### Tab three
 
-![](flowers-two.jpeg){width="300"}
+![](portrait.webp){width="300"}
 :::
 
 ## Tables
@@ -505,7 +507,7 @@ See @tbl-demo.
 
 ## Figures and cross references
 
-![Flowers, shown in @fig-flowers](flowers-two.jpeg){#fig-flowers width="50%" fig-align="center"}
+![Flowers, shown in @fig-flowers](portrait.webp){#fig-flowers width="50%" fig-align="center"}
 
 See @fig-flowers and @sec-basics.
 
@@ -513,7 +515,7 @@ See @fig-flowers and @sec-basics.
 
 Click the image to open it in a lightbox:
 
-![](flowers-many.jpeg){.lightbox width="50%" fig-align="center"}
+![](landscape.webp){.lightbox width="50%" fig-align="center"}
 
 ## Shortcodes
 
@@ -611,6 +613,10 @@ Content below a long title.
 
 This slide has a `data-state` and a `data-timing` attribute.
 
+## Slide without logos {header-logos=false}
+
+`header-logos=false`
+
 # Backgrounds {#sec-backgrounds}
 
 ## Background color {background-color="aquamarine"}
@@ -619,7 +625,7 @@ This slide has a `data-state` and a `data-timing` attribute.
 
 ## Dark background {background-color="#222222"}
 
-The text and the title turn white on `#222222`, without setting a color.
+The text and the title turn white on `#222222`, without setting a color. The logos change to `path-dark`.
 
 ## Background gradient {background-gradient="linear-gradient(to bottom right, #283b95, #17b2c3)"}
 
@@ -627,7 +633,7 @@ The text and the title turn white on `#222222`, without setting a color.
 `background-gradient`
 :::
 
-## Background image {background-image="flowers-many.jpeg" background-size="cover"}
+## Background image {background-image="landscape.webp" background-size="cover"}
 
 ::: {style="color: white; text-shadow: 0 0 6px black;"}
 `background-image` with `background-size="cover"`
@@ -639,7 +645,7 @@ The text and the title turn white on `#222222`, without setting a color.
 [repeated image]{style="color: hotpink;"}
 :::
 
-## Background image, opacity {background-image="flowers-two.jpeg" background-opacity="0.3"}
+## Background image, opacity {background-image="portrait.webp" background-opacity="0.3"}
 
 `background-opacity="0.3"`
 
@@ -659,7 +665,7 @@ Text on the left side.
 :::
 :::
 
-![](flowers-two.jpeg){.image-right}
+![](portrait.webp){.image-right}
 
 ## Image left {.nostretch}
 
@@ -672,7 +678,7 @@ Text on the right side.
 :::
 :::
 
-![](flowers-two.jpeg){.image-left}
+![](portrait.webp){.image-left}
 
 # End {#sec-end}
 

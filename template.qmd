@@ -5,11 +5,15 @@ format:
   letterbox-revealjs:
     logo-left:
       path: quarto.png
+      path-dark: quarto-dark.png
       alt: "Quarto logo"
       url: https://quarto.org
     logo-right:
-      path: quarto.png
-      alt: "Quarto logo"
+      path: reveal.svg
+      path-dark: reveal-dark.svg
+      alt: "Reveal.js logo"
+      height: 24px
+      url: https://revealjs.com
     chalkboard: true
     slide-number: true
 ---
@@ -24,7 +28,7 @@ These images will be placed behind most other content.
 :::
 :::
 
-![](flowers-two.jpeg){.image-right}
+![](portrait.webp){.image-right}
 
 ## .image-left {style="text-align: right;"}
 
@@ -36,7 +40,7 @@ It is therefore recommended that you use [multiple columns](https://quarto.org/d
 :::
 :::
 
-![](flowers-two.jpeg){.image-left}
+![](portrait.webp){.image-left}
 
 ## {background-image="quarto.png" background-size="100px" background-repeat="repeat"}
 
@@ -62,7 +66,7 @@ format:
 
 ## Logos
 
-Add a logo to the top left and/or top right of every slide. The height and paddings are CSS lengths. Only the path is required. The top padding defaults to 8px. The side padding is computed based on the slide aspect ratio.
+Add a logo to the top left and/or top right of the slides. The height and paddings are CSS lengths. Only the path is required. The top padding defaults to 8px. The side padding is computed based on the slide aspect ratio.
 
 ``` yaml
 format:
@@ -76,6 +80,30 @@ format:
       path: quarto.png
       alt: "Quarto logo"
       height: 24px
+```
+
+## Logos on dark slides {background-color="#222222"}
+
+Set `path-dark` to show another logo on slides with a dark background color, such as this one.
+
+``` yaml
+format:
+  letterbox-revealjs:
+    logo-left:
+      path: quarto.png
+      path-dark: quarto-dark.png
+```
+
+``` markdown
+## Dark slide {background-color="#222222"}
+```
+
+## Slide without logos {header-logos=false}
+
+Add `header-logos=false` to a slide to hide the logos.
+
+``` markdown
+## Slide without logos {header-logos=false}
 ```
 
 ## Modifying letterbox background
