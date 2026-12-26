@@ -1,0 +1,643 @@
+---
+title: Long Demo
+subtitle: quarto-revealjs-letterbox
+format:
+  letterbox-revealjs:
+    logo-left:
+      path: quarto.png
+      path-dark: quarto-dark.png
+      alt: Quarto
+      url: https://royfrancis.github.io/quarto-revealjs-letterbox/
+    logo-right:
+      path: reveal.svg
+      path-dark: reveal-dark.svg
+      alt: "Reveal.js logo"
+      url: https://revealjs.com
+---
+
+## Introduction
+
+::: {.large}
+This is a [Quarto](https://quarto.org/) [Reveal.js](https://revealjs.com) presentation. This demo showcases general authoring and presentation capabilities. Reveal.js in Quarto is documented [here](https://quarto.org/docs/presentations/revealjs/).
+:::
+
+## Getting started
+
+Add YAML front matter to the top of a `.qmd` file.
+
+```yaml
+---
+title: "This is a title"
+format: letterbox-revealjs
+---
+```
+
+Render it from a terminal:
+
+```sh
+quarto render slide.qmd
+```
+
+## Slides
+
+#### Slide separators
+
+Slides are separated by `##`.
+
+```markdown
+##
+## Normal title
+## Slide Title {visibility="hidden"}
+## Slide Title {visibility="uncounted"}
+```
+
+#### Slide notes
+
+Content inside `.notes` is visible only in presenter mode. Press {{< kbd s >}} to enable presenter mode.
+
+#### Keyboard shortcuts
+
+- Press {{< kbd ? >}} for help.
+
+::: {.notes}
+Here are some slide notes. Close this window to exit presenter mode.
+:::
+
+## Incremental content
+
+Incremental content is separated by `. . .` (three dots with spaces) like seen now
+
+. . . 
+
+More control is possible with the `.incremental` class and `.fragment` class.
+
+:::{.columns}
+:::{.column width="50%" .fragment}
+
+```markdown
+::: {.incremental}
+- Incremental item 1
+- Incremental item 2
+:::
+```
+
+::: {.incremental}
+- Incremental item 1
+- Incremental item 2
+:::
+
+:::
+:::{.column width="50%" .fragment}
+
+```markdown
+::: {.fragment}
+Content A
+:::
+::: {.fragment}
+Content B
+:::
+```
+
+::: {.fragment}
+Content A
+:::
+::: {.fragment}
+Content B
+:::
+
+:::
+:::
+
+## Layout content
+
+The slide content can be organized into nested columns.
+
+```markdown
+:::{.columns}
+:::{.column width="50%"}
+::: {style="background-color:#fdebd0"}
+Left content
+:::
+:::
+:::{.column width="50%"}
+::: {style="background-color:#eaf2f8"}
+Right content
+:::
+:::
+:::
+```
+
+:::{.columns}
+:::{.column width="50%"}
+
+::: {style="background-color:#fdebd0"}
+Left content
+:::
+
+:::
+:::{.column width="50%"}
+
+::: {style="background-color:#eaf2f8"}
+Right content
+:::
+
+:::
+:::
+
+## Panel tabs
+
+::: {.panel-tabset}
+
+### Tab A
+
+Content for `Tab A`.
+
+### Tab B
+
+Content for `Tab B`.
+
+:::
+
+## Text formatting
+
+ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ
+
+abcdefghijklmnopqrstuvwxyzåäö
+
+0123456789
+
+!"#%&/()$@*^~<>-:;,_±|?+=
+
+`This is **bold**` produces **bold** text
+
+`This is *italic*` produces *italic* text
+
+`~~Strikethrough~~` produces ~~strikethrough~~ text
+
+## Text formatting
+
+This is subscript `H~2~O` H~2~O and superscript `2^10^` 2^10^
+
+```markdown
+> This line is quoted.
+```
+
+> This line is quoted.
+
+`This is a [link](https://example.com/)` This is a [link](https://example.com/)
+
+## Fit and aside text
+
+```markdown
+::: {.r-fit-text}
+Attention
+:::
+```
+
+::: {.r-fit-text}
+Attention
+:::
+
+::: {.aside}
+In a Reveal.js presentation, `.aside` content is pushed to the bottom.
+:::
+
+## Lists
+
+:::: {.columns}
+::: {.column width="50%"}
+
+```markdown
+- Bullet 1
+  - Sub-bullet 1.1
+```
+
+- Bullet 1
+  - Sub-bullet 1.1
+
+```markdown
+:::{.incremental}
+- Bullet 1
+  - Sub-bullet 1.1
+:::
+```
+
+:::{.incremental}
+- Bullet 1
+  - Sub-bullet 1.1
+:::
+
+:::
+::: {.column width="50%" .fragment}
+
+```markdown
+1. Item 1
+2. Item 2
+```
+
+1. Item 1
+2. Item 2
+
+```markdown
+:::{.incremental}
+1. Incremental item 1
+2. Incremental item 2
+:::
+```
+
+::: {.incremental}
+1. Incremental item 1
+2. Incremental item 2
+:::
+
+:::
+::::
+
+## Custom CSS styling
+
+- You can style text using any custom CSS
+- This is block styling.
+
+```markdown
+::: {style="color: red"}
+This paragraph is red.
+:::
+```
+
+::: {style="color: red"}
+This paragraph is red.
+:::
+
+- This is inline styling.
+
+`[This text is blue]{style="color: blue"}`
+
+[This text is blue]{style="color: blue"}
+
+## Callouts
+
+:::: {.columns}
+::: {.column width="40%"}
+
+```         
+::: {.callout-note}
+This is a callout.
+:::
+
+::: {.callout-tip}
+This is a callout.
+:::
+
+::: {.callout-caution}
+This is a callout.
+:::
+```
+
+:::
+
+::: {.column width="60%"}
+::: callout-note
+This is a callout.
+:::
+
+::: callout-tip
+This is a callout.
+:::
+
+::: callout-caution
+This is a callout.
+:::
+
+:::
+::::
+
+## Callouts
+
+
+:::: {.columns}
+::: {.column width="40%"}
+
+```
+::: {.callout-warning}
+This is a callout.
+:::
+
+::: {.callout-important}
+This is a callout.
+:::
+```
+
+:::
+
+::: {.column width="60%"}
+::: callout-warning
+This is a callout.
+:::
+
+::: callout-important
+This is a callout.
+:::
+
+:::
+::::
+
+## Callout variants
+
+:::: {.columns}
+::: {.column width="50%"}
+
+::: {.small}
+```         
+::: {.callout-note icon=false}
+Icon is disabled
+:::
+
+::: {.callout-note appearance="simple"}
+Appearance is simple
+:::
+
+::: {.callout-note appearance="minimal"}
+Appearance is minimal
+:::
+
+::: {.callout-note appearance="simple"}
+## Custom title
+Simple appearance and a custom title
+:::
+
+::: {.callout-note appearance="minimal"}
+## Custom title
+Minimal appearance and a custom title
+:::
+```
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.callout-note icon=false}
+Icon is disabled
+:::
+
+::: {.callout-note appearance="simple"}
+Appearance is simple
+:::
+
+::: {.callout-note appearance="minimal"}
+Appearance is minimal
+:::
+
+::: {.callout-note appearance="simple"}
+## Custom title
+Simple appearance and a custom title
+:::
+
+::: {.callout-note appearance="minimal"}
+## Custom title
+Minimal appearance and a custom title
+:::
+
+:::
+::::
+
+## Code formatting
+
+**Inline code** can be written with backticks: `` `this` `` looks like `this`.
+
+```text
+== != && ++ |> <> <- <= <~ /= |=> ->>
+```
+
+Code blocks do not need to execute to be syntax highlighted.
+
+````markdown
+```python
+message = "This is code"
+print(message)
+```
+````
+
+```python
+message = "This is code"
+print(message)
+```
+
+## Code highlighting
+
+Set `code-line-numbers` to highlight lines.
+
+````markdown
+```{.r code-line-numbers="2-3"}
+iris |>
+  ggplot(aes(x=Sepal.Length,y=Sepal.Width,col=Species))+
+  geom_point(size=2)+
+  labs(x="Sepal Length",y="Sepal Width")+
+  theme_report()
+```
+````
+
+```{.r code-line-numbers="2-3"}
+iris |>
+  ggplot(aes(x=Sepal.Length,y=Sepal.Width,col=Species))+
+  geom_point(size=2)+
+  labs(x="Sepal Length",y="Sepal Width")+
+  theme_report()
+```
+
+[For more code highlighting documentation, see [here](https://quarto.org/docs/presentations/revealjs/#code-blocks).]{.smaller}
+
+## Table
+
+Simple markdown table
+
+```markdown
+|Item|Category|Cost|
+|---|:---:|---:|
+|Apple|Food|$10|
+|Bus|Transport|$15|
+```
+
+|Item|Category|Cost|
+|---|:---:|---:|
+|Apple|Food|$10|
+|Bus|Transport|$15|
+
+## Images • Markdown
+
+:::: {.columns}
+::: {.column width="50%"}
+
+```markdown
+![](landscape.webp)
+```
+
+![](landscape.webp)
+
+:::
+::: {.column width="50%"}
+
+```markdown
+![](landscape.webp){width=50%}
+![](landscape.webp){width=20%}
+```
+
+![](landscape.webp){width=50%}
+![](landscape.webp){width=20%}
+
+:::
+::::
+
+## Images • Markdown layout
+
+```markdown
+::: {layout-ncol=3}
+![Caption for figure 1](landscape.webp){#fig-layout-1 fig-align="center"}
+
+![Caption for figure 2](landscape.webp){#fig-layout-2 fig-align="center"}
+
+![Caption for figure 3](landscape.webp){#fig-layout-3 fig-align="center"}
+:::
+```
+
+::: {layout-ncol=3}
+![Caption for figure 1](landscape.webp){#fig-layout-1 fig-align="center"}
+
+![Caption for figure 2](landscape.webp){#fig-layout-2 fig-align="center"}
+
+![Caption for figure 3](landscape.webp){#fig-layout-3 fig-align="center"}
+:::
+
+## Images • Absolute positioning
+
+```markdown
+![](landscape.webp){.absolute top=250 left=0 height="450"}
+![](landscape.webp){.absolute top=200 right=50 height="250"}
+![](landscape.webp){.absolute bottom=0 right=200 height="200"}
+```
+
+![](landscape.webp){.absolute top=250 left=0 height="450"}
+![](landscape.webp){.absolute top=200 right=50 height="250"}
+![](landscape.webp){.absolute bottom=0 right=200 height="200"}
+
+## Images • HTML
+
+**Using Raw HTML**
+
+This image is 30% size.
+
+`<img src="landscape.webp" style="width:30%;"/>`
+
+<img src="landscape.webp" style="width:30%;"/>
+
+## Stacking
+
+:::: {.columns}
+::: {.column width="50%"}
+
+Stack images and display incrementally
+
+```markdown
+::: {.r-stack}
+::: {.fragment}
+![](landscape.webp)
+:::
+::: {.fragment}
+![](landscape.webp)
+:::
+:::
+```
+
+:::
+::: {.column width="50%"}
+
+::: {.r-stack}
+::: {.fragment}
+![](landscape.webp){style="transform:rotate(-5deg);border:beige 40px solid;"}
+:::
+::: {.fragment}
+![](landscape.webp){style="transform:rotate(5deg);border:beige 40px solid;"}
+:::
+:::
+
+:::
+::::
+
+## Stretching
+
+Stretch images to use up remaining space
+
+```markdown
+![](landscape.webp){.stretch}
+```
+
+![](landscape.webp){.stretch}
+
+## Math expressions
+
+Some examples of rendering equations
+
+:::: {.columns}
+::: {.column width="60%"}
+
+```text
+$e^{i\pi} + 1 = 0$
+
+$$\frac{E \times X^2 \prod I}{2+7} = 432$$
+
+$$\sum_{i=1}^n X_i$$
+
+$$\int_0^{2\pi} \sin x~dx$$
+```
+
+:::
+::: {.column width="40%"}
+
+$e^{i\pi} + 1 = 0$
+$$\frac{E \times X^2 \prod I}{2+7} = 432$$
+$$\sum_{i=1}^n X_i$$
+$$\int_0^{2\pi} \sin x~dx$$
+
+:::
+::::
+
+## Diagrams
+
+```{mermaid}
+%%| echo: fenced
+flowchart LR
+  A[Hard edge] --> B(Round edge)
+  B --> C{Decision}
+  C --> D[Result one]
+  C --> E[Result two]
+```
+
+## Colorful {background-color="#ABEBC6"}
+
+`## Colorful {background-color="#ABEBC6"}`
+
+This slide has a colorful background.
+
+## Big image {background-image="landscape.webp"}
+
+`## Big image {background-image="landscape.webp"}`
+
+This slide has a background image.
+
+## Cover slide
+
+Change title slide background image by adjusting the following YAML parameters.
+
+```
+---
+title-slide-attributes:
+  data-background-image: "landscape.webp"
+  data-background-size: "cover"
+  data-background-opacity: "1"
+---
+```
+
+## Thank you!
+
+
+

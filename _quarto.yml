@@ -17,6 +17,9 @@ website:
       - href: template.qmd
         text: Example
         aria-label: Example
+      - href: demo.qmd
+        text: Demo
+        aria-label: Demo
       - href: test.qmd
         text: Test
         aria-label: Test
