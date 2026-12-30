@@ -21,13 +21,13 @@ A Quarto extension to add a letterbox style to RevealJS presentations
 - To start a new presentation from the example, run in the terminal:
 
 ```bash
-quarto use template royfrancis/quarto-revealjs-letterbox
+quarto use template royfrancis/quarto-revealjs-letterbox@develop
 ```
 
 - To add the extension to an existing Quarto project, run in the root of the project:
 
 ```bash
-quarto add royfrancis/quarto-revealjs-letterbox
+quarto add royfrancis/quarto-revealjs-letterbox@develop
 ```
 
 Both install the extension in the `_extensions` folder.

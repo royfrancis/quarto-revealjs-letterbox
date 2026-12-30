@@ -8,12 +8,12 @@ toc: true
 To start a new presentation from the example, run in the terminal:
 
 ```bash
-quarto use template royfrancis/quarto-revealjs-letterbox
+quarto use template royfrancis/quarto-revealjs-letterbox@develop
 ```
 
 The command asks for the name of a new folder, and adds the [example presentation](template.qmd), its images and the extension to it. For more slide content, such as lists, callouts, code and images, see the [long demo](demo.qmd).
 
-To use the extension in an existing project, install it with `quarto add royfrancis/quarto-revealjs-letterbox` and set the format of the presentation:
+To use the extension in an existing project, install it with `quarto add royfrancis/quarto-revealjs-letterbox@develop` and set the format of the presentation:
 
 ```yaml
 format: letterbox-revealjs
